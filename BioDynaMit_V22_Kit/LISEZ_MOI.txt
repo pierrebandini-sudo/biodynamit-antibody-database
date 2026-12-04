@@ -1,0 +1,67 @@
+BIODYNAMIT — PHASE 2 SUBINVENTORIES V2.2 TEST
+Kit local de construction (candidat ; pas une archive autonome de l'application)
+
+Pourquoi un kit ?
+Le contenu des six fichiers sources concernés a été inspecté dans le dépôt GitHub.
+L'environnement de travail ne dispose pas du ZIP V2.1 complet et ne peut pas
+récupérer l'archive du dépôt. Le kit transforme une copie locale de la V2.1
+exacte ; il ne modifie ni GitHub, ni le dossier V2.1, ni les données Grist.
+
+INSTALLATION
+1. Décompresser ce kit.
+2. Glisser le ZIP V2.1 TEST d'origine OU son dossier décompressé sur
+   CONSTRUIRE_V22.cmd. Python 3.10+ doit être installé. Avec Python en ligne de
+   commande : python build_v22.py "CHEMIN_VERS_V2.1.zip"
+3. Le script contrôle les SHA Git des six fichiers à modifier et refuse une
+   source différente. Il copie tous les autres fichiers à l'identique.
+4. Il génère le dossier biodynamit-phase2-subinventories-v22-test et le ZIP
+   homonyme, avec un rapport V22_BUILD_REPORT.json. Si Node est installé,
+   il contrôle également la syntaxe des scripts modifiés et lance les tests.
+5. Après construction réussie, déposer le dossier complet sur GitHub comme
+   d'habitude, sans remplacer la V2.1 ou la version principale.
+6. Après publication Pages, le chemin prévu du widget TEST est :
+   biodynamit-phase2-subinventories-v22-test/integrated-phase2-SUBINVENTORIES-V22-TEST.html
+   Recharger Grist TEST (Ctrl + F5).
+
+MODIFICATIONS
+- Accueil : trois actions métier, propriétaires/éditeurs uniquement.
+- Créer un inventaire générique : ajoute une ligne InventoryTypes, jamais une
+  table Grist ; clé générée, nom vérifié, stockage facultatif.
+- Créer un sous-inventaire : autorise AddRecord aux éditeurs dans le module de
+  hiérarchie. Activation structurelle et gestion/archivage restent admin.
+- Excel : ouvre l'assistant existant depuis l'accueil ; confirmation, sélection
+  explicite de la destination, protections historiques conservées.
+- Documents : association d'un lien HTTP(S) à une référence primaire ou
+  générique. Les tables existantes ne contiennent pas de colonne Attachment.
+  Le téléversement binaire direct (PDF/Word, etc.) n'est pas implémenté.
+- Supprime les deux compteurs Anticorps primaires et Vials.
+- Stocks à surveiller / Vials à ranger : toutes les unités physiques des
+  inventaires actifs, Vials + InventoryUnits ; archives exclues, pas de double
+  comptage par classement. Critères historiques : FillStatus 50/20/faible ou
+  volume connu positif inférieur à 30 µL ; statut À ranger. Un zéro/volume
+  inconnu n'est pas considéré comme un stock faible par le seuil seul.
+  Les compteurs ouvrent les alertes générales ; activité récente inchangée.
+- Pas de changement des règles serveur, des fonctionnalités 3D ou du module
+  de réception V2.1. Les ACL déjà corrigées doivent rester en place.
+
+VERIFICATIONS EFFECTUEES AVANT LIVRAISON DU KIT
+- 24/24 tests unitaires Node sur le nouveau module (RESULTATS_TESTS.txt).
+- 7/7 scénarios Chromium du nouveau module sur une API Grist simulée
+  (RESULTATS_CHROMIUM.txt). Les assistants hiérarchie et Excel sont simulés
+  dans ces scénarios ; leur intégration complète reste à vérifier.
+- 24 ancres de patch contrôlées dans le code V2.1 publié, toutes uniques.
+- Syntaxe du nouveau module et compilation du script Python réussies.
+- Pas de construction complète ni de tests historiques exécutés ici, faute
+  d'archive V2.1 locale. Les tests Grist réels et de non-régression restent requis.
+
+BETA-TEST A REALISER APRES CONSTRUCTION
+Owner, Editor, Viewer : visibilite des actions, controle Administration.
+Editor : création inventaire, sous-inventaire racine et imbriqué, import Excel
+vers un inventaire générique, ajout lien documentaire primaire/générique.
+Vérifier InventoryTypes et FieldDefinitions : si Grist refuse, examiner
+uniquement leurs ACL métier, sans ouvrir SecurityAdminGate, PublicSettings,
+ni la modification de la structure. Aucun changement de règle automatique.
+Comparer les compteurs avec les lignes réelles de Vials et InventoryUnits.
+Vérifier la conservation des données, des modules 3D et des réceptions/aliquots.
+Aucun verrou atomique serveur supplémentaire : ne pas considérer le contrôle
+local de doublons comme une garantie contre les écritures simultanées.
