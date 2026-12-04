@@ -1,0 +1,10 @@
+BioDynaMit Phase 2 — V2.2.1 TEST
+
+Installation : uploader le dossier complet biodynamit-phase2-subinventories-v221-test sans l’imbriquer dans un autre dossier, attendre GitHub Pages et remplacer l’URL du widget Grist TEST par :
+https://pierrebandini-sudo.github.io/biodynamit-antibody-database/biodynamit-phase2-subinventories-v221-test/integrated-phase2-SUBINVENTORIES-V221-TEST.html
+
+Conserver V2.2 et ses règles Grist. Cette version suppose que PublicSettings.security_enforcement est sur on et que les deux gates historiques sont configurées. Aucun droit serveur n’est ajouté.
+
+Correctif : détection via lecture des marqueurs de rôle même si une table est masquée; refus d’écritures et administration si rôle non confirmé; même tableau de bord admin/éditeur. Sécurité désactivée : lecture seule; maintenance/initialisation à effectuer dans Grist par le propriétaire.
+
+Tests locaux : 62 tests ciblés + 24 tests historiques du module V2.2, 18 scénarios Chromium de rôles + 7 scénarios V2.2, données Grist simulées. Vérifier en conditions réelles avec propriétaire, éditeur et lecteur. Le module documentaire conserve les liens HTTP(S) seulement.
