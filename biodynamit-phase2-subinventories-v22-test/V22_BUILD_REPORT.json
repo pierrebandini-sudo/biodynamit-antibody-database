@@ -1,0 +1,23 @@
+{
+  "source_files": 68,
+  "unchanged_files": 62,
+  "modified_files": [
+    "integrated-phase2-SUBINVENTORIES-V21-TEST.html",
+    "biodynamit-hierarchy-core.js",
+    "biodynamit-hierarchy-setup.js",
+    "biodynamit-hierarchy.js",
+    "biodynamit-ux-style-a.js",
+    "biodynamit-excel-import-v11.7.5.8.js"
+  ],
+  "new_file": "biodynamit-lab-home-v22.js",
+  "node_syntax_checked": [
+    "biodynamit-hierarchy-core.js",
+    "biodynamit-hierarchy-setup.js",
+    "biodynamit-hierarchy.js",
+    "biodynamit-ux-style-a.js",
+    "biodynamit-excel-import-v11.7.5.8.js",
+    "biodynamit-lab-home-v22.js"
+  ],
+  "grist_real_tested": false,
+  "browser_integration_tested": false
+}
