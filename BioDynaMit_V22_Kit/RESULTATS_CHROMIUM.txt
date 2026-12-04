@@ -1,8 +1,0 @@
-PASS: Éditeur : création d’un inventaire générique
-PASS: Nom dupliqué : aucun nouvel enregistrement
-PASS: Éditeur : sélection du parent et délégation au module hiérarchie simulé
-PASS: Éditeur : délégation à l’assistant Excel simulé
-PASS: Éditeur : association documentaire primaire
-PASS: Éditeur : association documentaire générique
-PASS: Lecteur : accès aux trois parcours refusé
-7/7 scénarios Chromium simulés réussis. Aucun Grist réel.
